@@ -18,11 +18,11 @@ GENDER = "male"   # "male" | "female"
 # =========================================================
 # LOAD DATA
 # =========================================================
-print("🔄 Loading user style...")
+print("Loading user style...")
 user_vec = np.load(USER_STYLE_PATH)
 print("User vec shape:", user_vec.shape)
 
-print("🔄 Loading KOL clusters...")
+print("Loading KOL clusters...")
 kol_clusters = np.load(KOL_CLUSTER_PATH)
 print("KOL clusters shape:", kol_clusters.shape)
 
@@ -30,7 +30,7 @@ print("KOL clusters shape:", kol_clusters.shape)
 # =========================================================
 # RUN MODEL 2
 # =========================================================
-print("🚀 Running Model 2 recommendation...")
+print("Running Model 2 recommendation...")
 picked = model2_recommend(
     user_vec=user_vec,
     kol_clusters=kol_clusters,

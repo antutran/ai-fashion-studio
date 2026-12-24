@@ -14,10 +14,10 @@ class ItemService:
     def _load_all_metadata(self):
         """Build a cache of all item_ids to their image paths."""
         if not self.root.exists():
-            print(f"⚠️  Warning: Item root not found: {self.root}")
+            print(f"Warning: Item root not found: {self.root}")
             return
 
-        print(f"🔍 Loading item metadata from {self.root}...")
+        print(f"Loading item metadata from {self.root}...")
         count = 0
         # Iterate through gender/category/meta.json
         for gender_dir in self.root.iterdir():
@@ -46,7 +46,7 @@ class ItemService:
                     except Exception as e:
                         print(f"Error loading {meta_file}: {e}")
         
-        print(f"✅ Loaded {count} items into cache")
+        print(f"Loaded {count} items into cache")
 
     def get_image_path(self, item_id: str) -> Optional[str]:
         """Get the absolute image path for an item ID."""

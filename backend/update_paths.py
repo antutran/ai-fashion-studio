@@ -73,12 +73,12 @@ for meta_file in meta_files:
     if changes_made > 0:
         with open(meta_file, 'w') as f:
             json.dump(data, f, indent=2)
-        print(f"  ✅ Updated {changes_made} paths")
+        print(f"  Updated {changes_made} paths")
         total_updated += changes_made
     else:
-        print(f"  ℹ️  No changes needed")
+        print(f"  ℹNo changes needed")
     print()
 
 print(f"\n{'='*60}")
-print(f"✅ DONE! Updated {total_updated} image paths across {len(meta_files)} files")
+print(f"DONE! Updated {total_updated} image paths across {len(meta_files)} files")
 print(f"{'='*60}")

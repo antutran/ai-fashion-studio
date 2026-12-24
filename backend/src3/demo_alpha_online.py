@@ -45,7 +45,7 @@ EPS_BETA = 0.15
 
 
 def main():
-    print("🔄 Loading user & KOL...")
+    print("Loading user & KOL...")
     user_vec = np.load(USER_STYLE_PATH)
     kol_clusters = np.load(KOL_CLUSTER_PATH)
     kol_vec, _, _ = condition_kol(user_vec, kol_clusters)
@@ -74,7 +74,7 @@ def main():
         beta_used = exploration_mix(beta, eps=EPS_BETA)
 
         print(
-            f"\n🎯 step={st['step']} | alpha={alpha_used:.2f} | "
+            f"\nstep={st['step']} | alpha={alpha_used:.2f} | "
             f"beta={beta:.3f} beta_used={beta_used:.3f} | "
             f"pref={pref:+.3f} conf={conf:.3f}"
         )
@@ -163,7 +163,7 @@ def main():
             st["stuck_steps"] = 0
 
         print(
-            f"🧭 dir={dir_value:+.3f} signal={signal:+.3f} | "
+            f"dir={dir_value:+.3f} signal={signal:+.3f} | "
             f"pref {pref:+.3f}->{pref_new:+.3f} | "
             f"beta {beta:.3f}->{beta_new:.3f} | reward={r:.3f}"
         )

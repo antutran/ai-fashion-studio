@@ -74,41 +74,41 @@ def main():
     
     # Test health
     if not test_health():
-        print("\n❌ Health check failed!")
+        print("\nHealth check failed!")
         return
     
     # Test session creation
     session_id = test_create_session()
     if not session_id:
-        print("\n❌ Session creation failed!")
+        print("\nSession creation failed!")
         return
     
-    print(f"\n✅ Session created: {session_id}")
+    print(f"\nSession created: {session_id}")
     
     # Test KOL listing
     kols = test_list_kols()
     if not kols:
-        print("\n❌ No KOLs found!")
+        print("\nNo KOLs found!")
         return
     
     # Test setting gender
     if not test_set_gender(session_id):
-        print("\n❌ Setting gender failed!")
+        print("\nSetting gender failed!")
         return
     
     # Test selecting KOL
     first_kol_id = kols[0]["id"]
     if not test_select_kol(session_id, first_kol_id):
-        print("\n❌ Selecting KOL failed!")
+        print("\nSelecting KOL failed!")
         return
     
     # Test getting state
     if not test_get_state(session_id):
-        print("\n❌ Getting state failed!")
+        print("\nGetting state failed!")
         return
     
     print("\n" + "=" * 60)
-    print("✅ All basic tests passed!")
+    print("All basic tests passed!")
     print("=" * 60)
 
 

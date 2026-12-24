@@ -26,16 +26,16 @@ ALPHAS = [0.1, 0.3, 0.5, 0.7, 0.9]
 # =========================
 # LOAD
 # =========================
-print("🔄 Loading user style...")
+print("Loading user style...")
 user_vec = np.load(USER_STYLE_PATH)
 
-print("🔄 Loading KOL clusters...")
+print("Loading KOL clusters...")
 kol_clusters = np.load(KOL_CLUSTER_PATH)
 
 # =========================
 # MODEL 2
 # =========================
-print("🚀 Running Model 2...")
+print("Running Model 2...")
 picked = model2_recommend(
     user_vec=user_vec,
     kol_clusters=kol_clusters,
@@ -51,7 +51,7 @@ kol_vec, _, _ = condition_kol(user_vec, kol_clusters)
 # =========================
 # MODEL 3
 # =========================
-print("🧠 Running Model 3...")
+print("Running Model 3...")
 result = model3_recommend(
     user_vec=user_vec,
     kol_vec=kol_vec,
@@ -60,8 +60,8 @@ result = model3_recommend(
     alphas=ALPHAS
 )
 
-print("\n✅ Best alpha:", result["alpha_best"])
-print("📊 Alpha scores:", result["alpha_scores"])
+print("\nBest alpha:", result["alpha_best"])
+print("Alpha scores:", result["alpha_scores"])
 
 for i, o in enumerate(result["outfits"], 1):
     print(f"\n--- Outfit {i} ---")

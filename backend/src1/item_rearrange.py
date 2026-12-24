@@ -62,7 +62,7 @@ def clean_items():
                     shutil.copy2(src_img, dst_img)
                     counters[(gender, category)] += 1
 
-    print("✅ DONE. Items cleaned & renamed successfully.")
+    print("DONE. Items cleaned & renamed successfully.")
 
 
 if __name__ == "__main__":

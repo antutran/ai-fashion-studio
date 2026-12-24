@@ -36,6 +36,6 @@ for emb_path in EMB_DIR.glob("*.npy"):
     out_path = OUT_DIR / f"{user_id}_style.npy"
     np.save(out_path, centroid_30.astype("float32"))
 
-    print(f"✅ Built USER style (30D) for {user_id}: {centroid_30.shape}")
+    print(f"Built USER style (30D) for {user_id}: {centroid_30.shape}")
 
-print("\n🎉 All user styles built in PCA 30D.")
+print("\nAll user styles built in PCA 30D.")

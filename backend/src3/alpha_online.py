@@ -104,7 +104,7 @@ def update_beta_from_pref(
 
     # if pref is pulling beta BACK toward 0.5, allow faster move
     if (beta > 0.5 and pref < 0) or (beta < 0.5 and pref > 0):
-        step_cap = max_step * 1.6   # 👈 cho beta "nhả" nhanh hơn
+        step_cap = max_step * 1.6   # cho beta "nhả" nhanh hơn
 
     delta = float(np.clip(beta_proposed - beta, -step_cap, step_cap))
     beta_new = float(np.clip(beta + delta, min_beta, max_beta))

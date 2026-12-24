@@ -11,7 +11,7 @@ PCA_PATH = Path("models/pca_30d.joblib")
 # =========================================================
 # LOAD PCA
 # =========================================================
-print("🔄 Loading PCA model...")
+print("Loading PCA model...")
 pca = joblib.load(PCA_PATH)
 
 # =========================================================
@@ -37,7 +37,7 @@ for gender_dir in ITEM_EMB_ROOT.iterdir():
         if not emb_path.exists():
             continue
 
-        print(f"\n📂 Processing {emb_path}")
+        print(f"\nProcessing {emb_path}")
 
         # load 512D embeddings
         X = np.load(emb_path)                  # (N, 512)
@@ -54,7 +54,7 @@ for gender_dir in ITEM_EMB_ROOT.iterdir():
         out_path = cat_dir / "emb_30d.npy"
         np.save(out_path, X30.astype("float32"))
 
-        print(f"✅ Saved {out_path} {X30.shape}")
+        print(f"Saved {out_path} {X30.shape}")
         count += 1
 
-print(f"\n🎉 DONE. Converted {count} item folders to PCA 30D.")
+print(f"\nDONE. Converted {count} item folders to PCA 30D.")

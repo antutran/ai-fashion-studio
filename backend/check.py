@@ -15,21 +15,21 @@ MIN_SAMPLES = 10   # bỏ KOL quá ít ảnh
 # ================= LOAD PCA =================
 pca = joblib.load(PCA_PATH)
 
-print("\n📊 Checking KMeans per KOL\n")
+print("\nChecking KMeans per KOL\n")
 
 for emb_path in EMB_DIR.glob("*.npy"):
     kol_id = emb_path.stem
     E = np.load(emb_path)
 
     if E.shape[0] < MIN_SAMPLES:
-        print(f"⚠️ {kol_id}: skipped (only {E.shape[0]} samples)")
+        print(f"{kol_id}: skipped (only {E.shape[0]} samples)")
         continue
 
     # normalize + PCA
     E = E / np.linalg.norm(E, axis=1, keepdims=True)
     X = pca.transform(E)
 
-    print(f"\n👤 KOL: {kol_id} ({X.shape[0]} samples)")
+    print(f"\nKOL: {kol_id} ({X.shape[0]} samples)")
     print(f"{'K':>3} | {'Silhouette':>10}")
     print("-" * 18)
 
@@ -54,4 +54,4 @@ for emb_path in EMB_DIR.glob("*.npy"):
             best_sil = sil
             best_k = k
 
-    print(f"✅ Best K for {kol_id}: {best_k} (sil={best_sil:.4f})")
+    print(f"Best K for {kol_id}: {best_k} (sil={best_sil:.4f})")

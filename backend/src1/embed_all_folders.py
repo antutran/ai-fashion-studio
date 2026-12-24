@@ -49,12 +49,12 @@ for category in ["KOL", "User"]:
         if not folder.is_dir():
             continue
 
-        print(f"\n📂 Processing {category}/{folder.name}")
+        print(f"\nProcessing {category}/{folder.name}")
         emb = embed_folder(folder)
 
         out_path = out_root / f"{folder.name}.npy"
         np.save(out_path, emb)
 
-        print(f"✅ Saved: {out_path} {emb.shape}")
+        print(f"Saved: {out_path} {emb.shape}")
 
-print("\n🎉 All embeddings completed.")
+print("\nAll embeddings completed.")

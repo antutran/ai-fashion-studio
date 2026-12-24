@@ -21,7 +21,7 @@ CATEGORIES = {
 def generate_meta_for_items_clean():
     """Generate meta.json files for all categories in ITEMS_CLEAN."""
     
-    print("🔧 Generating meta.json files for ITEMS_CLEAN directory...\n")
+    print("Generating meta.json files for ITEMS_CLEAN directory...\n")
     total_items = 0
     
     for gender in CATEGORIES.keys():
@@ -30,13 +30,13 @@ def generate_meta_for_items_clean():
             clean_dir = ITEMS_CLEAN_ROOT / gender / category
             
             if not clean_dir.exists():
-                print(f"⚠️  Skipping {gender}/{category} - directory not found")
+                print(f"Skipping {gender}/{category} - directory not found")
                 continue
             
             # Check embedding count
             emb_file = ITEM_EMB_ROOT / gender / category / "emb_30d.npy"
             if not emb_file.exists():
-                print(f"⚠️  Skipping {gender}/{category} - no embeddings found")
+                print(f"Skipping {gender}/{category} - no embeddings found")
                 continue
             
             emb = np.load(emb_file)
@@ -46,15 +46,15 @@ def generate_meta_for_items_clean():
             image_files = sorted(clean_dir.glob("*.jpg"))
             
             if not image_files:
-                print(f"⚠️  No images found in {gender}/{category}")
+                print(f"No images found in {gender}/{category}")
                 continue
             
             # Limit to number of embeddings
             if len(image_files) > max_items:
-                print(f"⚠️  {gender}/{category}: Found {len(image_files)} images but only {max_items} embeddings - limiting to {max_items}")
+                print(f"{gender}/{category}: Found {len(image_files)} images but only {max_items} embeddings - limiting to {max_items}")
                 image_files = image_files[:max_items]
             elif len(image_files) < max_items:
-                print(f"⚠️  {gender}/{category}: Found {len(image_files)} images but have {max_items} embeddings - using {len(image_files)}")
+                print(f"{gender}/{category}: Found {len(image_files)} images but have {max_items} embeddings - using {len(image_files)}")
             
             # Generate metadata entries
             meta_list = []
@@ -81,18 +81,18 @@ def generate_meta_for_items_clean():
                 if not backup_file.exists():
                     import shutil
                     shutil.copy2(meta_file, backup_file)
-                    print(f"   📦 Backed up old meta.json to {backup_file.name}")
+                    print(f"   Backed up old meta.json to {backup_file.name}")
             
             # Write new meta.json
             with open(meta_file, 'w') as f:
                 json.dump(meta_list, f, indent=2)
             
-            status = "✅" if len(meta_list) == max_items else "⚠️"
+            status = "OK" if len(meta_list) == max_items else "CHECK"
             print(f"{status} {gender}/{category}: {len(meta_list)} items (emb={max_items}) → {meta_file.relative_to(ITEM_EMB_ROOT.parent)}")
             total_items += len(meta_list)
     
     print(f"\n{'='*60}")
-    print(f"✅ DONE! Generated metadata for {total_items} items")
+    print(f"DONE! Generated metadata for {total_items} items")
     print(f"{'='*60}")
 
 if __name__ == "__main__":

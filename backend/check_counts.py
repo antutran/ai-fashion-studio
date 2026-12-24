@@ -22,11 +22,11 @@ for gender in CATEGORIES.keys():
         meta_file = ITEM_EMB_ROOT / gender / category / "meta.json"
         
         if not emb_file.exists():
-            print(f"⚠️  {gender}/{category}: emb file not found")
+            print(f"{gender}/{category}: emb file not found")
             continue
             
         if not meta_file.exists():
-            print(f"⚠️  {gender}/{category}: meta file not found")
+            print(f"{gender}/{category}: meta file not found")
             continue
         
         emb = np.load(emb_file)
@@ -36,13 +36,13 @@ for gender in CATEGORIES.keys():
         emb_count = emb.shape[0]
         meta_count = len(meta)
         
-        status = "✅" if emb_count == meta_count else "❌"
+        status = "OK" if emb_count == meta_count else "MISMATCH"
         print(f"{status} {gender:6s}/{category:6s}: emb={emb_count:3d}, meta={meta_count:3d}")
         
         if emb_count != meta_count:
             mismatch_found = True
 
 if mismatch_found:
-    print("\n❌ Found mismatches!")
+    print("\nFound mismatches!")
 else:
-    print("\n✅ All counts match!")
+    print("\nAll counts match!")

@@ -32,11 +32,11 @@ for emb_path in EMB_DIR.glob("*.npy"):
     kol_embeddings[emb_path.stem] = E
     all_embeddings.append(E)
 
-assert len(all_embeddings) > 0, "❌ No KOL embeddings found!"
+assert len(all_embeddings) > 0, "No KOL embeddings found!"
 
 all_embeddings = np.vstack(all_embeddings)
 
-print(f"📊 Fitting PCA on {all_embeddings.shape[0]} samples")
+print(f"Fitting PCA on {all_embeddings.shape[0]} samples")
 
 # =========================================================
 # FIT PCA (GLOBAL)
@@ -45,19 +45,19 @@ pca = PCA(n_components=PCA_DIM, random_state=RANDOM_STATE)
 pca.fit(all_embeddings)
 
 explained_var = pca.explained_variance_ratio_.sum()
-print(f"✅ PCA explained variance: {explained_var:.3f}")
+print(f"PCA explained variance: {explained_var:.3f}")
 
 # save PCA model
 pca_path = MODEL_DIR / "pca_30d.joblib"
 joblib.dump(pca, pca_path)
-print(f"💾 Saved PCA model → {pca_path}")
+print(f"Saved PCA model → {pca_path}")
 
 # =========================================================
 # BUILD CLUSTERS FOR EACH KOL
 # =========================================================
 for kol_id, E in kol_embeddings.items():
     print("\n" + "=" * 70)
-    print(f"📂 Processing KOL: {kol_id}")
+    print(f"Processing KOL: {kol_id}")
 
     # PCA transform
     X = pca.transform(E)        # (N, 30)
@@ -91,6 +91,6 @@ for kol_id, E in kol_embeddings.items():
     out_path = OUT_DIR / f"{kol_id}_clusters.npy"
     np.save(out_path, centroids)
 
-    print(f"💾 Saved → {out_path} {centroids.shape}")
+    print(f"Saved → {out_path} {centroids.shape}")
 
-print("\n🎉 All KOL clusters built (PCA 30D + KMeans K=2).")
+print("\nAll KOL clusters built (PCA 30D + KMeans K=2).")

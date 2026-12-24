@@ -47,8 +47,8 @@ async def lifespan(app: FastAPI):
     else:
         ssl._create_default_https_context = _create_unverified_https_context
     
-    print("🚀 Starting AI Fashion Recommendation API...")
-    print(f"📁 Base directory: {BASE_DIR}")
+    print("Starting AI Fashion Recommendation API...")
+    print(f"Base directory: {BASE_DIR}")
     
     # Initialize services
     session_manager = SessionManager(base_dir=BASE_DIR)
@@ -58,15 +58,15 @@ async def lifespan(app: FastAPI):
     # Initialize embedding service (may take time to load models)
     try:
         embedding_service = EmbeddingService()
-        print("✅ All services initialized successfully")
+        print("All services initialized successfully")
     except Exception as e:
-        print(f"⚠️  Warning: Could not initialize embedding service: {e}")
+        print(f"Warning: Could not initialize embedding service: {e}")
         print("   Image upload and embedding endpoints will not work")
         embedding_service = None
     
     yield
     
-    print("👋 Shutting down API...")
+    print("Shutting down API...")
 
 
 # Create FastAPI app

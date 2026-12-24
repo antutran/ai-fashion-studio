@@ -49,7 +49,7 @@ def embed_item_folder(img_dir: Path, out_dir: Path):
     with open(out_dir / "meta.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
 
-    print(f"✅ Saved {out_dir} ({len(embeddings)} items)")
+    print(f"Saved {out_dir} ({len(embeddings)} items)")
 
 
 # ================= MAIN =================
@@ -64,4 +64,4 @@ for gender_dir in ITEM_IMG_ROOT.iterdir():
         out_dir = OUT_ROOT / gender_dir.name / category_dir.name
         embed_item_folder(category_dir, out_dir)
 
-print("\n🎉 ITEM EMBEDDING DONE.")
+print("\nITEM EMBEDDING DONE.")
