@@ -18,4 +18,4 @@ Then open http://localhost:3000. The API runs on http://localhost:8000. More det
 
 ## Credits
 
-`backend/ml_model_4-master` comes from [OliveTreeSap/ml_model_4](https://github.com/OliveTreeSap/ml_model_4). UI components are from shadcn/ui and photos are from Unsplash.
+`backend/ml_model_4-master` is the ml_model_4 project by [OliveTreeSap](https://github.com/OliveTreeSap). The original repo is no longer public. UI components are from shadcn/ui and photos are from Unsplash.
